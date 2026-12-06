@@ -463,6 +463,7 @@
     }
   },
   "donate": {
+    "razorpayEnabled": false,
     "badge": "Fuel the Future",
     "headingPrefix": "Support Our",
     "headingHighlight": "Mission",
@@ -533,10 +534,18 @@
         }
       ],
       "messagePlaceholder": "Message (Optional)",
-      "submitText": "Donate Now"
+      "submitText": "Donate Now",
+      "processingText": "Opening Payment...",
+      "presetAmounts": [500, 1000, 2500, 5000]
     },
     "modal": {
-      "title": "Feature Coming Soon!",
+      "title": "Thank You for Your Donation!",
+      "subtitle": "Your payment has been verified successfully.",
+      "emailNote": "A confirmation has been sent to our official email and your inbox.",
+      "closeText": "Done"
+    },
+    "comingSoonModal": {
+      "title": "This feature is coming soon",
       "messagePrefix": "Please Contact",
       "contactNumber": "+91 63923 32324",
       "messageSuffix": "to make a Donation.",
@@ -544,6 +553,29 @@
     }
   },
   "contact": {
+    "badge": "Get In Touch",
+    "headingPrefix": "Contact",
+    "headingHighlight": "Us",
+    "subtitle": "Have a question, partnership idea, or want to visit our Sunday sessions? Write to us and we'll respond soon.",
+    "form": {
+      "title": "Send Us a Message",
+      "description": "Your message goes directly to our official inbox at adhigamyouthfoundation@gmail.com.",
+      "namePlaceholder": "Full Name *",
+      "emailPlaceholder": "Email Address *",
+      "phonePlaceholder": "Phone Number (Optional)",
+      "subjectPlaceholder": "Select Topic",
+      "subjects": [
+        { "value": "General Inquiry", "label": "General Inquiry" },
+        { "value": "Partnership / CSR", "label": "Partnership / CSR Collaboration" },
+        { "value": "Events & Workshops", "label": "Events & Workshops" },
+        { "value": "Volunteering Query", "label": "Volunteering Query" },
+        { "value": "Donations & Support", "label": "Donations & Support" },
+        { "value": "Other", "label": "Other" }
+      ],
+      "messagePlaceholder": "Write your message here... *",
+      "submitText": "Send Message",
+      "sendingText": "Sending..."
+    },
     "address": {
       "title": "Address",
       "lines": [

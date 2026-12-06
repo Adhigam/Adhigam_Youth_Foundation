@@ -1,118 +1,11 @@
-import React, { useState } from 'react';
-import { MapPin, Phone, Mail, Clock, ChevronDown } from 'lucide-react';
+import React from 'react';
 import siteContent from '../content/siteContent.json';
 
 const Footer = () => {
-  const { brand, contact, footer } = siteContent;
-  const [hqOpen, setHqOpen] = useState(false);
+  const { brand, footer } = siteContent;
 
   return (
-    <>
-      {/* Pre-Footer Contact Section */}
-      <section id="contact" className="lazy-section py-12 sm:py-16 md:py-20 bg-cream border-t border-navy/10">
-        <div className="container mx-auto px-4 md:px-8 max-w-7xl">
-          <div className="grid grid-cols-1 min-[340px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 md:gap-8 items-start">
-            {/* Address Card with Collapsible HQ Address */}
-            <div className="bg-white rounded-2xl sm:rounded-[1.75rem] p-3.5 sm:p-6 border border-navy/5 shadow-sm flex flex-col sm:flex-row items-start gap-2.5 sm:gap-4 h-full">
-              <div className="w-9 h-9 sm:w-12 sm:h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary flex-shrink-0">
-                <MapPin size={16} className="sm:w-[22px] sm:h-[22px]" />
-              </div>
-              <div className="min-w-0 w-full">
-                <h4 className="text-sm sm:text-lg font-extrabold text-navy mb-1">{contact.address.title}</h4>
-                <p className="text-muted text-[11px] sm:text-sm leading-relaxed">
-                  {contact.address.lines.map((line, idx) => (
-                    <React.Fragment key={line}>
-                      {idx > 0 && <br />}
-                      {line}
-                    </React.Fragment>
-                  ))}
-                </p>
-
-                <div className="mt-2 pt-2 border-t border-navy/10">
-                  <button
-                    type="button"
-                    onClick={() => setHqOpen((prev) => !prev)}
-                    aria-expanded={hqOpen}
-                    className="w-full flex items-center justify-between gap-1 text-left text-[11px] sm:text-xs font-extrabold text-primary hover:text-navy transition-colors"
-                  >
-                    <span>{contact.address.hqTitle}</span>
-                    <ChevronDown
-                      size={14}
-                      className={`flex-shrink-0 transition-transform duration-200 ${hqOpen ? 'rotate-180' : ''}`}
-                    />
-                  </button>
-                  <div
-                    className={`overflow-hidden transition-all duration-200 ${
-                      hqOpen ? 'max-h-32 pt-1.5 opacity-100' : 'max-h-0 opacity-0'
-                    }`}
-                  >
-                    <p className="text-muted text-[11px] sm:text-sm leading-relaxed">
-                      {contact.address.hqLines.map((line, idx) => (
-                        <React.Fragment key={line}>
-                          {idx > 0 && <br />}
-                          {line}
-                        </React.Fragment>
-                      ))}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-2xl sm:rounded-[1.75rem] p-3.5 sm:p-6 border border-navy/5 shadow-sm flex flex-col sm:flex-row items-start gap-2.5 sm:gap-4 h-full">
-              <div className="w-9 h-9 sm:w-12 sm:h-12 bg-secondary/25 rounded-full flex items-center justify-center text-navy flex-shrink-0">
-                <Phone size={16} className="sm:w-[22px] sm:h-[22px]" />
-              </div>
-              <div className="min-w-0">
-                <h4 className="text-sm sm:text-lg font-extrabold text-navy mb-1">{contact.phone.title}</h4>
-                <p className="text-muted text-[11px] sm:text-sm leading-relaxed font-medium">
-                  {contact.phone.numbers.map((num, idx) => (
-                    <React.Fragment key={num}>
-                      {idx > 0 && <br />}
-                      {num}
-                    </React.Fragment>
-                  ))}
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-2xl sm:rounded-[1.75rem] p-3.5 sm:p-6 border border-navy/5 shadow-sm flex flex-col sm:flex-row items-start gap-2.5 sm:gap-4 h-full">
-              <div className="w-9 h-9 sm:w-12 sm:h-12 bg-teal/10 rounded-full flex items-center justify-center text-teal flex-shrink-0">
-                <Mail size={16} className="sm:w-[22px] sm:h-[22px]" />
-              </div>
-              <div className="min-w-0 w-full">
-                <h4 className="text-sm sm:text-lg font-extrabold text-navy mb-1">{contact.email.title}</h4>
-                <a
-                  href={`mailto:${contact.email.address}`}
-                  className="text-primary hover:underline text-[11px] sm:text-sm break-all font-bold block"
-                >
-                  {contact.email.address}
-                </a>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-2xl sm:rounded-[1.75rem] p-3.5 sm:p-6 border border-navy/5 shadow-sm flex flex-col sm:flex-row items-start gap-2.5 sm:gap-4 h-full">
-              <div className="w-9 h-9 sm:w-12 sm:h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary flex-shrink-0">
-                <Clock size={16} className="sm:w-[22px] sm:h-[22px]" />
-              </div>
-              <div className="min-w-0">
-                <h4 className="text-sm sm:text-lg font-extrabold text-navy mb-1">{contact.hours.title}</h4>
-                <p className="text-muted text-[11px] sm:text-sm leading-relaxed">
-                  {contact.hours.lines.map((line, idx) => (
-                    <React.Fragment key={line}>
-                      {idx > 0 && <br />}
-                      {line}
-                    </React.Fragment>
-                  ))}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Footer */}
-      <footer className="lazy-section bg-navy text-white pt-8 sm:pt-14 pb-5 sm:pb-7">
+    <footer className="lazy-section bg-navy text-white pt-8 sm:pt-14 pb-5 sm:pb-7">
         <div className="container mx-auto px-4 md:px-8 max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 sm:gap-10 mb-6 sm:mb-10">
             <div className="lg:col-span-1">
@@ -222,7 +115,6 @@ const Footer = () => {
           </div>
         </div>
       </footer>
-    </>
   );
 };
 
