@@ -1,70 +1,83 @@
 import React from 'react';
-import { Heart, Users, GraduationCap, HandHeart, ArrowRight } from 'lucide-react';
+import { Heart, Users, HandHeart, ArrowRight, Flame, Smile } from 'lucide-react';
+import siteContent from '../content/siteContent.json';
+import { getIcon } from './iconMap';
+import Reveal from './Reveal';
+
+const benefitCircleStyles = {
+  primary: 'bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white',
+  secondary: 'bg-secondary/25 text-navy group-hover:bg-secondary group-hover:text-navy',
+  teal: 'bg-teal/10 text-teal group-hover:bg-teal group-hover:text-white',
+};
 
 const Volunteer = () => {
-  const benefits = [
-    {
-      icon: <Heart size={32} />,
-      title: "Hands on field exposure",
-      desc: "Step in and be part of real stories of change. Every moment in the field is a chance to learn and make a difference."
-    },
-    {
-      icon: <Users size={32} />,
-      title: "Lead & Learn",
-      desc: "Discover your strengths, build new skills, and grow into a leader-while creating impact that lasts."
-    },
-    {
-      icon: <GraduationCap size={32} />,
-      title: "Mentorship & Collaboration",
-      desc: "Embark on your growth journey with experienced mentors and collaborate with energetic peers who inspire, support, and learn alongside you."
-    },
-    {
-      icon: <HandHeart size={32} />,
-      title: "Network of young energy",
-      desc: "Be a part of a vibrant, energetic community of young changemakers-full of ideas, creativity, laughter and passion-where your presence truly matters."
-    }
-  ];
+  const { volunteer } = siteContent;
 
   return (
-    <section id="volunteer" className="py-20 md:py-20 bg-gray-100 relative">
-      <div className="container mx-auto px-4 md:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16 md:mb-24">
-          <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6 tracking-tight">Why <span className="text-primary">Volunteer</span> With Us?</h2>
-          <p className="text-lg text-gray-600">
-            Make a difference by volunteering with Adhigam
-          </p>
+    <section id="volunteer" className="lazy-section py-12 sm:py-16 md:py-28 bg-cream relative overflow-hidden">
+      <HandHeart strokeWidth={1.3} className="w-24 h-24 sm:w-36 sm:h-36 absolute top-8 left-3 sm:top-12 sm:left-8 text-primary/[0.08] rotate-12 pointer-events-none select-none z-0" />
+      <Users strokeWidth={1.3} className="w-24 h-24 sm:w-36 sm:h-36 absolute top-[40%] right-3 sm:right-8 text-secondary/[0.24] -rotate-12 pointer-events-none select-none z-0" />
+      <Smile strokeWidth={1.3} className="w-20 h-20 sm:w-32 sm:h-32 absolute bottom-8 left-4 sm:bottom-12 sm:left-10 text-teal-dark/[0.16] rotate-12 pointer-events-none select-none z-0" />
+
+      <div className="container mx-auto px-4 md:px-8 max-w-7xl relative z-10">
+        <Reveal className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1 sm:px-4 sm:py-1.5 rounded-full bg-secondary/25 text-navy font-bold text-[11px] sm:text-xs uppercase tracking-widest mb-3 sm:mb-4">
+            <Flame size={13} className="text-primary" />
+            {volunteer.badge}
+          </span>
+          <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-extrabold text-navy mb-2.5 sm:mb-4 tracking-tight">
+            {volunteer.headingPrefix} <span className="text-primary">{volunteer.headingHighlight}</span> {volunteer.headingSuffix}
+          </h2>
+          <p className="text-xs sm:text-lg text-muted">{volunteer.subtitle}</p>
+        </Reveal>
+
+        <div className="grid grid-cols-1 min-[340px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 md:gap-7 mb-10 sm:mb-16">
+          {volunteer.benefits.map((b, index) => {
+            const IconComp = getIcon(b.icon, Heart);
+            return (
+              <Reveal key={b.title} delay={index * 60} className="h-full">
+                <div className="bg-white rounded-2xl sm:rounded-[2rem] p-3.5 sm:p-7 shadow-[0_12px_36px_rgba(30,27,58,0.06)] hover:shadow-[0_20px_48px_rgba(242,115,41,0.12)] transition-all duration-300 border border-navy/5 hover:-translate-y-2 group flex flex-col items-center text-center h-full">
+                  <div className={`w-10 h-10 sm:w-16 sm:h-16 rounded-full flex items-center justify-center mb-2.5 sm:mb-5 transition-colors duration-300 ${benefitCircleStyles[b.variant] || benefitCircleStyles.primary}`}>
+                    <IconComp size={18} className="sm:w-7 sm:h-7" />
+                  </div>
+                  <h4 className="text-xs sm:text-xl font-extrabold text-navy mb-1.5 sm:mb-3 leading-snug">{b.title}</h4>
+                  <p className="text-muted text-[11px] sm:text-[15px] leading-relaxed">{b.desc}</p>
+                </div>
+              </Reveal>
+            );
+          })}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
-          {benefits.map((b, index) => (
-            <div key={index} className="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 hover:-translate-y-2 group flex flex-col items-center text-center">
-              <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
-                {b.icon}
-              </div>
-              <h4 className="text-xl font-bold text-gray-900 mb-4">{b.title}</h4>
-              <p className="text-gray-600 leading-relaxed">{b.desc}</p>
-            </div>
-          ))}
-        </div>
+        {/* Navy Feature CTA Card with lightweight CSS radial-gradient glows on all screens */}
+        <Reveal className="max-w-4xl mx-auto relative">
+          <div
+            className="relative bg-navy text-white rounded-2xl sm:rounded-[2.5rem] p-6 sm:p-10 md:p-14 text-center shadow-2xl overflow-hidden"
+            style={{
+              backgroundImage:
+                'radial-gradient(circle at 92% 8%, rgba(242, 115, 41, 0.32) 0%, transparent 45%), radial-gradient(circle at 8% 92%, rgba(253, 191, 69, 0.24) 0%, transparent 45%)',
+            }}
+          >
 
-        <div className="max-w-4xl mx-auto relative group">
-          <div className="absolute inset-0 bg-gradient-to-r from-primary to-secondary rounded-3xl blur opacity-30 group-hover:opacity-60 transition-opacity duration-300"></div>
-          <div className="relative bg-white rounded-3xl p-10 md:p-16 text-center shadow-xl border border-gray-100 overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
-            
-            <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 relative z-10">Apply to Volunteer</h3>
-            <p className="text-gray-600 mb-10 max-w-2xl mx-auto relative z-10 text-lg">Join our community of changemakers and contribute to building a more self-reliant society.</p>
-            
-            <a 
-              href="https://forms.gle/KRyeSJgKBx8kgmCF9" 
-              target="_blank" 
+            <span className="inline-block px-3.5 py-1 rounded-full bg-secondary text-navy font-extrabold text-[10px] sm:text-xs uppercase tracking-widest mb-3 sm:mb-4 relative z-10">
+              {volunteer.cta.badge}
+            </span>
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-3 sm:mb-4 relative z-10">
+              {volunteer.cta.headingPrefix} <span className="text-primary">{volunteer.cta.headingHighlight}</span>
+            </h3>
+            <p className="text-white/80 mb-6 sm:mb-8 max-w-2xl mx-auto relative z-10 text-xs sm:text-base md:text-lg">
+              {volunteer.cta.description}
+            </p>
+
+            <a
+              href={volunteer.cta.buttonHref}
+              target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-primary text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-opacity-90 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 relative z-10"
+              className="inline-flex items-center gap-2 sm:gap-3 bg-primary text-navy px-7 py-3 sm:px-9 sm:py-4 rounded-full font-extrabold text-sm sm:text-base md:text-lg hover:bg-[#e5641b] transition-all duration-300 shadow-lg hover:-translate-y-0.5 relative z-10"
             >
-              Join Us <ArrowRight size={20} />
+              {volunteer.cta.buttonText} <ArrowRight size={20} />
             </a>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

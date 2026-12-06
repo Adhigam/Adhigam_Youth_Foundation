@@ -1,0 +1,677 @@
+{
+  "brand": {
+    "name": "Adhigam",
+    "fullName": "Adhigam Youth Foundation",
+    "tagline": "From Potential to Power",
+    "logo": "/adhigam-logo-sm.jpg",
+    "logoAlt": "Adhigam Logo",
+    "treeWatermark": "/adhigam-tree-watermark.jpg",
+    "est": "Est. 2025"
+  },
+  "navbar": {
+    "links": [
+      {
+        "name": "Home",
+        "href": "#home"
+      },
+      {
+        "name": "About",
+        "href": "#about"
+      },
+      {
+        "name": "Programs",
+        "href": "#programs"
+      },
+      {
+        "name": "Impact",
+        "href": "#impact"
+      },
+      {
+        "name": "Events",
+        "href": "#events"
+      },
+      {
+        "name": "Contact",
+        "href": "#contact"
+      }
+    ],
+    "donateButton": {
+      "label": "Donate",
+      "mobileLabel": "Donate now",
+      "href": "#donate"
+    }
+  },
+  "hero": {
+    "badge": "Est. 2025",
+    "headline": {
+      "line1": "From",
+      "line2": "potential",
+      "highlight": "to power."
+    },
+    "description": "Adhigam Youth Foundation empowers communities and youth through creative learning, awareness and skill development programs. Building self-reliant, forward-thinking communities for a better tomorrow.",
+    "primaryCta": {
+      "label": "Donate now",
+      "href": "#donate"
+    },
+    "secondaryCta": {
+      "label": "Volunteer with us",
+      "href": "#volunteer"
+    },
+    "trust": {
+      "highlight": "200+ children",
+      "text": "learning & thriving every week in Delhi",
+      "avatars": [
+        {
+          "src": "/asset/img1.webp",
+          "alt": "Community parent"
+        },
+        {
+          "src": "/asset/img2.webp",
+          "alt": "Youth volunteer"
+        },
+        {
+          "src": "/asset/img3.webp",
+          "alt": "Youth mentor"
+        }
+      ]
+    },
+    "scheduleBadge": {
+      "title": "Every Sunday",
+      "subtitle": "10 AM • Ashram"
+    },
+    "slides": [
+      {
+        "label": "Creative Study",
+        "caption": "Fun games, books & mentorship",
+        "img": "/asset/main3.webp",
+        "icon": "BookOpen"
+      },
+      {
+        "label": "Kathak & Rhythm",
+        "caption": "Grace, culture & confidence",
+        "img": "/asset/main1.webp",
+        "icon": "Music"
+      },
+      {
+        "label": "Theatre & Arts",
+        "caption": "Expression, drama & teamwork",
+        "img": "/asset/main2.webp",
+        "icon": "Palette"
+      }
+    ],
+    "anchorTopics": [
+      {
+        "label": "Study & Mentorship",
+        "tone": "secondary",
+        "hasDot": true
+      },
+      {
+        "label": "Kathak & Cultural Arts",
+        "tone": "teal",
+        "hasDot": false
+      },
+      {
+        "label": "Theatre & Expression",
+        "tone": "secondary",
+        "hasDot": false
+      },
+      {
+        "label": "Youth Leadership",
+        "tone": "teal",
+        "hasDot": false
+      }
+    ]
+  },
+  "about": {
+    "badge": "Who We Are",
+    "headingPrefix": "About",
+    "headingHighlight": "Adhigam",
+    "subtitle": "Empowering young minds and communities through creative education, cultural arts, and purposeful mentorship.",
+    "vision": {
+      "eyebrow": "01 / Future",
+      "title": "Our Vision",
+      "description": "We envision a community that is empowered, self-sustaining, and resilient—thriving through its own resources and ingenuity. By nurturing independence and long-term growth, we inspire young individuals to take ownership of their futures and become catalysts for positive transformation."
+    },
+    "mission": {
+      "eyebrow": "02 / Action",
+      "title": "Our Mission",
+      "description": "Our mission is to cultivate a self-reliant, forward-thinking community by equipping youth and children with the tools, knowledge, and creative support needed to fuel sustainable growth—championing resilience, innovation, and collaborative spirit."
+    },
+    "values": {
+      "eyebrow": "03 / Core Circle",
+      "title": "Our Values",
+      "statusOrbiting": "Orbiting • Hover to pause",
+      "statusPaused": "Paused • Exploring",
+      "items": [
+        {
+          "name": "Integrity",
+          "tagline": "Doing right in every step.",
+          "icon": "ShieldCheck",
+          "color": "#F27329",
+          "softBg": "#FFF1E6",
+          "orbClass": "bg-[#FFF1E6] text-[#F27329] border-[#F27329]/35"
+        },
+        {
+          "name": "Transparency",
+          "tagline": "Open hearts, clear purpose.",
+          "icon": "Sparkles",
+          "color": "#F59E0B",
+          "softBg": "#FFF8E3",
+          "orbClass": "bg-[#FFF8E3] text-[#D97706] border-[#F59E0B]/40"
+        },
+        {
+          "name": "Accountability",
+          "tagline": "Owning every promise made.",
+          "icon": "Scale",
+          "color": "#14B8A6",
+          "softBg": "#E6F7F5",
+          "orbClass": "bg-[#E6F7F5] text-[#0F766E] border-[#14B8A6]/35"
+        },
+        {
+          "name": "Sustainability",
+          "tagline": "Growth built to last.",
+          "icon": "Leaf",
+          "color": "#22C55E",
+          "softBg": "#E8FAEE",
+          "orbClass": "bg-[#E8FAEE] text-[#15803D] border-[#22C55E]/40"
+        },
+        {
+          "name": "Inclusivity",
+          "tagline": "A seat for every child.",
+          "icon": "Users",
+          "color": "#F27329",
+          "softBg": "#FFF1E6",
+          "orbClass": "bg-[#FFF1E6] text-[#F27329] border-[#F27329]/35"
+        },
+        {
+          "name": "Compassion",
+          "tagline": "Leading with warmth & care.",
+          "icon": "Heart",
+          "color": "#F43F5E",
+          "softBg": "#FFEBEF",
+          "orbClass": "bg-[#FFEBEF] text-[#E11D48] border-[#F43F5E]/35"
+        },
+        {
+          "name": "Empathy",
+          "tagline": "Listening to every story.",
+          "icon": "Smile",
+          "color": "#0EA5E9",
+          "softBg": "#E8F6FE",
+          "orbClass": "bg-[#E8F6FE] text-[#0284C7] border-[#0EA5E9]/35"
+        },
+        {
+          "name": "Trust",
+          "tagline": "Safe spaces to grow.",
+          "icon": "Handshake",
+          "color": "#A855F7",
+          "softBg": "#F5EDFF",
+          "orbClass": "bg-[#F5EDFF] text-[#7E22CE] border-[#A855F7]/35"
+        }
+      ]
+    }
+  },
+  "programs": {
+    "badge": "What We Do",
+    "headingPrefix": "Our",
+    "headingHighlight": "Programs",
+    "subtitle": "Empowering youth and children through creative education, rhythm, and stagecraft.",
+    "items": [
+      {
+        "title": "Creative Learning & Skill-Building",
+        "age": "Ages 4–17 years",
+        "desc": "Weekly engagements using fun games, storytelling, and art & craft activities aimed at developing critical thinking, collaboration, and self-expression.",
+        "features": [
+          "Fun games and activities",
+          "Storytelling sessions",
+          "Art & craft workshops",
+          "Critical thinking development"
+        ],
+        "icon": "BookOpen",
+        "variant": "primary"
+      },
+      {
+        "title": "Kathak Dance Group",
+        "age": "All ages welcome",
+        "desc": "A small but enthusiastic group exploring classical dance as a way to connect with culture and build confidence, discipline, and joy.",
+        "features": [
+          "Classical dance training",
+          "Cultural connection",
+          "Confidence building",
+          "Performance opportunities"
+        ],
+        "icon": "Music",
+        "variant": "secondary"
+      },
+      {
+        "title": "Theatre Group",
+        "age": "Ages 8–17 years",
+        "desc": "Focused on performance, roleplay, and storytelling to help children explore emotions, social issues, and communication.",
+        "features": [
+          "Performance training",
+          "Roleplay activities",
+          "Storytelling workshops",
+          "Social issue awareness"
+        ],
+        "icon": "Drama",
+        "variant": "teal"
+      }
+    ]
+  },
+  "impact": {
+    "statsSection": {
+      "badge": "Real Numbers, Real Smiles",
+      "headingPrefix": "Our",
+      "headingHighlight": "Impact",
+      "subtitle": "Transforming lives and building stronger youth communities.",
+      "stats": [
+        {
+          "icon": "Users",
+          "count": 200,
+          "suffix": "+",
+          "label": "Children Empowered",
+          "variant": "primary"
+        },
+        {
+          "icon": "Calendar",
+          "count": 50,
+          "suffix": "+",
+          "label": "Weekly Sessions",
+          "variant": "teal"
+        },
+        {
+          "icon": "GraduationCap",
+          "count": 3,
+          "suffix": "+",
+          "label": "Active Programs",
+          "variant": "secondary"
+        },
+        {
+          "icon": "HeartHandshake",
+          "count": 20,
+          "suffix": "+",
+          "label": "Young Volunteers",
+          "variant": "teal"
+        }
+      ]
+    },
+    "storiesSection": {
+      "badge": "Voices of Change",
+      "headingPrefix": "Success",
+      "headingHighlight": "Stories",
+      "readMoreLabel": "Read Full Story",
+      "stories": [
+        {
+          "id": "Mukul",
+          "name": "Mukul's transformation",
+          "title": "Unlocking Confidence",
+          "excerpt": "\"When we first met Mukul, he was a very reserved child. He rarely spoke to anyone outside his small circle of close friends...\"",
+          "image": "/asset/yusuf.webp",
+          "tag": "Theatre & Expression",
+          "paragraphs": [
+            "When we first met Mukul, he was a very reserved child. He rarely spoke to anyone outside his small circle of close friends. During our visits, he would quietly observe us from a distance but never join in the games or activities.",
+            "But change takes just a spark of connection. As we slowly began talking to him, listening to him, and encouraging him, Mukul started opening up. Step by step, he began engaging with us, sharing his thoughts, and taking part in group activities.",
+            "Today, Mukul is not only an active participant but also a proud member of our theatre group. He is learning, performing, and improving his acting skills every single day. His journey from silence to expression is an inspiring reminder that with the right support and safe space, every child has the power to shine."
+          ]
+        },
+        {
+          "id": "ritu",
+          "name": "Ritu's Journey",
+          "title": "Finding Purpose",
+          "excerpt": "\"Ritu, a passionate member of our Community Engagement Team, is a wonderful example of how life can change when you find the right purpose.\"",
+          "image": "/asset/ritu.webp",
+          "tag": "Youth Leadership",
+          "paragraphs": [
+            "Just a year before joining Adhigam, Ritu faced one of the toughest phases of her life. Her childhood dream was to become an air hostess, but due to personal and family reasons, that dream could not come true. The setback left her broken and disappointed. But instead of giving up, she chose a new direction. Ritu completed her B.Ed. degree last year and began her training in the teaching field.",
+            "It was through Nidhi, our founder, that Ritu first came to know about Adhigam. At the beginning, she thought of visiting \"just once\" to see how it works. But when she came for the very first time and met the children, she instantly felt a deep connection. That day she realized this is not something temporary—this is something she wanted to continue and grow with.",
+            "With the support of her parents and encouragement from the Adhigam family, Ritu started engaging with children and youth in the community. She discovered a new kind of joy in working with them—helping them grow, guiding them, and empowering them with confidence.",
+            "Ritu often says that Adhigam has given her not just a platform, but also a family where she feels supported and encouraged. Today, Ritu dreams of being with Adhigam for a lifetime, working for the cause of making children and youth self-reliant."
+          ]
+        }
+      ]
+    }
+  },
+  "events": {
+    "badge": "Mark Your Calendar",
+    "headingPrefix": "Upcoming",
+    "headingHighlight": "Events",
+    "subtitle": "Join us in our community activities, performances, and weekly workshops.",
+    "registerLabel": "Register Now",
+    "items": [
+      {
+        "date": {
+          "day": "16",
+          "month": "Nov"
+        },
+        "title": "Children's Day Event",
+        "time": "10:00 AM - 12:00 PM",
+        "location": "Community Center, IG Camp Ashram",
+        "desc": "Celebrate the spirit of childhood with us this Children's Day! Join us for a day full of fun, learning, and unforgettable memories.",
+        "link": null,
+        "variant": "navy"
+      },
+      {
+        "date": {
+          "day": "Every",
+          "month": "Sun"
+        },
+        "title": "Creative Learning Sessions",
+        "time": "10:00 AM - 2:00 PM",
+        "location": "Community Center, IG Camp Ashram",
+        "desc": "Witness the energetic sessions & beautiful performances by our creative learning and Kathak dance students.",
+        "link": "https://forms.gle/KRyeSJgKBx8kgmCF9",
+        "variant": "primary"
+      }
+    ]
+  },
+  "gallery": {
+    "badge": "Moments in Action",
+    "headingPrefix": "Our",
+    "headingHighlight": "Gallery",
+    "subtitle": "Capturing moments of learning, rhythm, laughter, and community growth.",
+    "items": [
+      {
+        "src": "/asset/creative_learn1.webp",
+        "title": "Creative Learning Session",
+        "desc": "Children engaged in art and craft activities",
+        "tag": "Art & Craft",
+        "variant": "secondary"
+      },
+      {
+        "src": "/asset/kathak1.webp",
+        "title": "Kathak Performance",
+        "desc": "Students showcasing their classical dance skills",
+        "tag": "Dance",
+        "variant": "teal"
+      },
+      {
+        "src": "/asset/theater1.webp",
+        "title": "Theatre Workshop",
+        "desc": "Drama, roleplay, and expressive acting sessions",
+        "tag": "Theatre",
+        "variant": "primary"
+      }
+    ]
+  },
+  "testimonials": {
+    "badge": "Community Voices",
+    "headingPrefix": "What People",
+    "headingHighlight": "Say",
+    "subtitle": "Testimonials from parents, volunteers, and young changemakers.",
+    "items": [
+      {
+        "quote": "Adhigam Youth Foundation is doing incredible work in giving children opportunities they might not otherwise have. Through storytelling, art and craft, stage performances, dance, and communication activities, they help children express themselves, build confidence, and explore their creativity.",
+        "name": "Monika Gupta",
+        "role": "Parent",
+        "img": "/asset/img1.webp",
+        "variant": "secondary"
+      },
+      {
+        "quote": "I visited Adhigam Youth Foundation for just one day, but the experience left a lasting impression on me. The warmth, energy, and creativity I witnessed among the children and the team were truly inspiring. It was wonderful to see how beautifully Adhigam is nurturing young minds.",
+        "name": "Soni Mishra",
+        "role": "Volunteer",
+        "img": "/asset/img2.webp",
+        "variant": "teal"
+      },
+      {
+        "quote": "I initially joined Adhigam on a friend's suggestion, thinking it would just be for fun. However, my experience turned out to be so much more meaningful. During my time here, I learned the value of teamwork, gained new experiences, and had the opportunity to interact directly with children.",
+        "name": "Saloni Thakur",
+        "role": "Ex-Volunteer",
+        "img": "/asset/img3.webp",
+        "variant": "primary"
+      }
+    ]
+  },
+  "volunteer": {
+    "badge": "Join the Movement",
+    "headingPrefix": "Why",
+    "headingHighlight": "Volunteer",
+    "headingSuffix": "With Us?",
+    "subtitle": "Bring your energy, creativity, and heart to Adhigam Youth Foundation.",
+    "benefits": [
+      {
+        "icon": "Heart",
+        "title": "Hands on field exposure",
+        "desc": "Step in and be part of real stories of change. Every moment in the field is a chance to learn and make a difference.",
+        "variant": "primary"
+      },
+      {
+        "icon": "Users",
+        "title": "Lead & Learn",
+        "desc": "Discover your strengths, build new skills, and grow into a leader—while creating impact that lasts.",
+        "variant": "secondary"
+      },
+      {
+        "icon": "GraduationCap",
+        "title": "Mentorship & Collaboration",
+        "desc": "Embark on your growth journey with experienced mentors and collaborate with energetic peers who inspire and support you.",
+        "variant": "teal"
+      },
+      {
+        "icon": "HandHeart",
+        "title": "Network of young energy",
+        "desc": "Be part of a vibrant community of young changemakers—full of ideas, creativity, laughter, and passion.",
+        "variant": "primary"
+      }
+    ],
+    "cta": {
+      "badge": "Open Call for Changemakers",
+      "headingPrefix": "Ready to",
+      "headingHighlight": "Volunteer?",
+      "description": "Join our energetic youth community and help turn potential into power for children across Delhi.",
+      "buttonText": "Join Us",
+      "buttonHref": "https://forms.gle/KRyeSJgKBx8kgmCF9"
+    }
+  },
+  "donate": {
+    "razorpayEnabled": false,
+    "badge": "Fuel the Future",
+    "headingPrefix": "Support Our",
+    "headingHighlight": "Mission",
+    "subtitle": "Every contribution helps provide creative learning, art supplies, and safe community spaces.",
+    "whyDonateTitlePrefix": "Why",
+    "whyDonateTitleHighlight": "Donate?",
+    "reasons": [
+      {
+        "icon": "GraduationCap",
+        "title": "Education Access",
+        "desc": "Provide books, creative learning kits, and mentorship to underprivileged children.",
+        "variant": "secondary"
+      },
+      {
+        "icon": "HandHeart",
+        "title": "Community Development",
+        "desc": "Sustain weekly theatre, Kathak, and youth leadership workshops.",
+        "variant": "primary"
+      },
+      {
+        "icon": "Heart",
+        "title": "Sustainable Impact",
+        "desc": "Create lasting positive change powered by young community leaders.",
+        "variant": "teal"
+      }
+    ],
+    "highlights": [
+      {
+        "value": "500+",
+        "label": "Children Helped",
+        "variant": "teal"
+      },
+      {
+        "value": "₹20K+",
+        "label": "Funds Raised",
+        "variant": "primary"
+      },
+      {
+        "value": "25+",
+        "label": "Volunteers",
+        "variant": "secondary"
+      }
+    ],
+    "form": {
+      "title": "Make a Donation",
+      "namePlaceholder": "Full Name",
+      "emailPlaceholder": "Email Address",
+      "phonePlaceholder": "Phone Number",
+      "amountPlaceholder": "Amount (₹)",
+      "minAmount": 100,
+      "purposePlaceholder": "Select Purpose",
+      "purposes": [
+        {
+          "value": "education",
+          "label": "Education Programs"
+        },
+        {
+          "value": "cultural",
+          "label": "Cultural Activities"
+        },
+        {
+          "value": "community",
+          "label": "Community Development"
+        },
+        {
+          "value": "general",
+          "label": "General Support"
+        }
+      ],
+      "messagePlaceholder": "Message (Optional)",
+      "submitText": "Donate Now",
+      "processingText": "Opening Payment...",
+      "presetAmounts": [500, 1000, 2500, 5000]
+    },
+    "modal": {
+      "title": "Thank You for Your Donation!",
+      "subtitle": "Your payment has been verified successfully.",
+      "emailNote": "A confirmation has been sent to our official email and your inbox.",
+      "closeText": "Done"
+    },
+    "comingSoonModal": {
+      "title": "This feature is coming soon",
+      "messagePrefix": "Please Contact",
+      "contactNumber": "+91 63923 32324",
+      "messageSuffix": "to make a Donation.",
+      "closeText": "Close"
+    }
+  },
+  "contact": {
+    "badge": "Get In Touch",
+    "headingPrefix": "Contact",
+    "headingHighlight": "Us",
+    "subtitle": "Have a question, partnership idea, or want to visit our Sunday sessions? Write to us and we'll respond soon.",
+    "form": {
+      "title": "Send Us a Message",
+      "description": "Your message goes directly to our official inbox at adhigamyouthfoundation@gmail.com.",
+      "namePlaceholder": "Full Name *",
+      "emailPlaceholder": "Email Address *",
+      "phonePlaceholder": "Phone Number (Optional)",
+      "subjectPlaceholder": "Select Topic",
+      "subjects": [
+        { "value": "General Inquiry", "label": "General Inquiry" },
+        { "value": "Partnership / CSR", "label": "Partnership / CSR Collaboration" },
+        { "value": "Events & Workshops", "label": "Events & Workshops" },
+        { "value": "Volunteering Query", "label": "Volunteering Query" },
+        { "value": "Donations & Support", "label": "Donations & Support" },
+        { "value": "Other", "label": "Other" }
+      ],
+      "messagePlaceholder": "Write your message here... *",
+      "submitText": "Send Message",
+      "sendingText": "Sending..."
+    },
+    "address": {
+      "title": "Address",
+      "lines": [
+        "IG Camp, Hari Nagar.",
+        "Near- Sunlight Colony",
+        "Ashram, Delhi 110014"
+      ],
+      "hqTitle": "HQ Address",
+      "hqLines": [
+        "308-C, BG- 6, Paschim Vihar",
+        "Near Mohalla Clinic, 110063"
+      ]
+    },
+    "phone": {
+      "title": "Phone",
+      "numbers": [
+        "+91 63923 32324",
+        "+91 93115 48596"
+      ]
+    },
+    "email": {
+      "title": "Email",
+      "address": "adhigamyouthfoundation@gmail.com"
+    },
+    "hours": {
+      "title": "Working Hours",
+      "lines": [
+        "Mon - Fri: 10:00 AM - 5:00 PM",
+        "Sunday: 10:00 AM - 2:00 PM"
+      ]
+    }
+  },
+  "footer": {
+    "description": "Empowering communities and youth through creative learning, awareness and skill development programs. Building self-reliant, forward-thinking communities for a better tomorrow.",
+    "socials": {
+      "instagram": "https://www.instagram.com/adhigam_india?igsh=MTg2MWR4amlrM3E1eg==",
+      "linkedin": "https://www.linkedin.com/company/adhigamyouthfoundation/"
+    },
+    "quickLinksTitle": "Quick Links",
+    "quickLinks": [
+      {
+        "label": "Home",
+        "href": "#home"
+      },
+      {
+        "label": "About",
+        "href": "#about"
+      },
+      {
+        "label": "Programs",
+        "href": "#programs"
+      },
+      {
+        "label": "Impact",
+        "href": "#impact"
+      },
+      {
+        "label": "Events",
+        "href": "#events"
+      },
+      {
+        "label": "Contact",
+        "href": "#contact"
+      }
+    ],
+    "programsTitle": "Our Programs",
+    "programLinks": [
+      {
+        "label": "Creative Learning",
+        "href": "#programs"
+      },
+      {
+        "label": "Kathak Dance",
+        "href": "#programs"
+      },
+      {
+        "label": "Theatre Group",
+        "href": "#programs"
+      }
+    ],
+    "getInvolvedTitle": "Get Involved",
+    "getInvolvedLinks": [
+      {
+        "label": "Donate",
+        "href": "#donate"
+      },
+      {
+        "label": "Volunteer",
+        "href": "#volunteer"
+      },
+      {
+        "label": "Partner With Us",
+        "href": "#contact"
+      }
+    ],
+    "copyrightHolder": "Adhigam Youth Foundation. All rights reserved.",
+    "professionalNote": "Youth-Led Community Initiative • Delhi, India"
+  }
+}
