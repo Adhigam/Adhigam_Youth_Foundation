@@ -1,7 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Users, Calendar, GraduationCap, HeartHandshake, X, BookOpen } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { X, BookOpen, ArrowRight, Star, Award, Rocket, Users } from 'lucide-react';
+import siteContent from '../content/siteContent.json';
+import { getIcon } from './iconMap';
+import Reveal from './Reveal';
+import SwipeTrack from './SwipeTrack';
 
-const CountUp = ({ end, suffix, duration = 2000 }) => {
+const CountUp = ({ end, suffix, duration = 1600 }) => {
   const [count, setCount] = useState(0);
   const ref = useRef(null);
 
@@ -14,8 +19,7 @@ const CountUp = ({ end, suffix, duration = 2000 }) => {
       if (!startTime) startTime = timestamp;
       const progress = timestamp - startTime;
       const percentage = Math.min(progress / duration, 1);
-      
-      const easeOut = 1 - Math.pow(1 - percentage, 3); // cubic ease out
+      const easeOut = 1 - Math.pow(1 - percentage, 3);
       setCount(Math.floor(end * easeOut));
 
       if (progress < duration) {
@@ -35,9 +39,7 @@ const CountUp = ({ end, suffix, duration = 2000 }) => {
       { threshold: 0.1 }
     );
 
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
+    if (ref.current) observer.observe(ref.current);
 
     return () => {
       if (observer) observer.disconnect();
@@ -48,128 +50,176 @@ const CountUp = ({ end, suffix, duration = 2000 }) => {
   return <span ref={ref}>{count}{suffix}</span>;
 };
 
+const statRingStyles = {
+  primary: 'border-primary/40 text-primary bg-primary/10',
+  teal: 'border-teal/50 text-teal-dark bg-teal-soft',
+  secondary: 'border-secondary/60 text-navy bg-secondary/25',
+};
+
 const Impact = () => {
   const [activeStory, setActiveStory] = useState(null);
+  const { statsSection, storiesSection } = siteContent.impact;
 
-  const stats = [
-    { icon: <Users size={32} />, count: 200, suffix: "+", label: "Children Empowered" },
-    { icon: <Calendar size={32} />, count: 50, suffix: "+", label: "Weekly Sessions" },
-    { icon: <GraduationCap size={32} />, count: 3, suffix: "+", label: "Active Programs" },
-    { icon: <HeartHandshake size={32} />, count: 20, suffix: "+", label: "Volunteers" }
-  ];
+  useEffect(() => {
+    if (!activeStory) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveStory(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [activeStory]);
 
-  const stories = [
-    {
-      id: "Mukul",
-      name: "Mukul's transformation",
-      title: "Unlocking Confidence",
-      excerpt: "\"When we first met Mukul, he was a very reserved child. He rarely spoke to anyone outside his small circle of close friends...\"",
-      image: "/asset/yusuf.webp",
-      fullText: (
-        <>
-          <p className="mb-4">When we first met Mukul, he was a very reserved child. He rarely spoke to anyone outside his small circle of close friends. During our visits, he would quietly observe us from a distance but never join in the games or activities.</p>
-          <p className="mb-4">But change takes just a spark of connection. As we slowly began talking to him, listening to him, and encouraging him, Mukul started opening up. Step by step, he began engaging with us, sharing his thoughts, and taking part in group activities.</p>
-          <p>Today, Mukul is not only an active participant but also a proud member of our theatre group. He is learning, performing, and improving his acting skills every single day. His journey from silence to expression is an inspiring reminder that with the right support and safe space, every child has the power to shine.</p>
-        </>
-      )
-    },
-    {
-      id: "ritu",
-      name: "Ritu's Journey",
-      title: "Finding Purpose",
-      excerpt: "\"Ritu, a passionate member of our Community Engagement Team, is a wonderful example of how life can change when you find the right purpose.\"",
-      image: "/asset/ritu.webp",
-      fullText: (
-        <>
-          <p className="mb-4">Just a year before joining Adhigam, Ritu faced one of the toughest phases of her life. Her childhood dream was to become an air hostess, but due to personal and family reasons, that dream could not come true. The setback left her broken and disappointed. But instead of giving up, she chose a new direction. Ritu completed her B.Ed. degree last year and began her training in the teaching field.</p>
-          <p className="mb-4">It was through Nidhi, our founder, that Ritu first came to know about Adhigam. At the beginning, she thought of visiting "just once" to see how it works. But when she came for the very first time and met the children, she instantly felt a deep connection. That day she realized this is not something temporary—this is something she wanted to continue and grow with.</p>
-          <p className="mb-4">With the support of her parents and encouragement from the Adhigam family, Ritu started engaging with children and youth in the community. She discovered a new kind of joy in working with them—helping them grow, guiding them, and empowering them with confidence.</p>
-          <p>Ritu often says that Adhigam has given her not just a platform, but also a family where she feels supported and encouraged. Today, Ritu dreams of being with Adhigam for a lifetime, working for the cause of making children and youth self-reliant.</p>
-        </>
-      )
-    }
-  ];
+  const stories = storiesSection.stories;
+  const useStoryCarousel = stories.length > 2;
 
   return (
-    <section id="impact" className="py-20 md:py-20 bg-white relative">
-      <div className="container mx-auto px-4 md:px-8">
-        
-        {/* Stats Section */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6 tracking-tight">Our <span className="text-secondary">Impact</span></h2>
-          <p className="text-lg text-gray-600">Transforming lives and building stronger communities</p>
-        </div>
+    <section id="impact" className="lazy-section py-12 sm:py-16 md:py-28 bg-cream relative overflow-hidden">
+      <Award strokeWidth={1.3} className="w-24 h-24 sm:w-36 sm:h-36 absolute top-8 right-3 sm:top-14 sm:right-8 text-primary/[0.08] rotate-12 pointer-events-none select-none z-0" />
+      <Star strokeWidth={1.3} className="w-24 h-24 sm:w-36 sm:h-36 absolute top-[42%] left-3 sm:left-8 text-secondary/[0.24] -rotate-12 pointer-events-none select-none z-0" />
+      <Rocket strokeWidth={1.3} className="w-20 h-20 sm:w-32 sm:h-32 absolute bottom-8 right-4 sm:bottom-14 sm:right-10 text-teal-dark/[0.16] -rotate-12 pointer-events-none select-none z-0" />
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 mb-24">
-          {stats.map((stat, index) => (
-            <div key={index} className="bg-gray-100 rounded-2xl p-6 md:p-8 text-center shadow-md border border-gray-100 hover:border-secondary hover:-translate-y-2 transition-all duration-300">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-secondary/10 text-secondary mb-4">
-                {stat.icon}
-              </div>
-              <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
-                <CountUp end={stat.count} suffix={stat.suffix} />
-              </h3>
-              <p className="text-gray-600 font-medium">{stat.label}</p>
-            </div>
-          ))}
+      <div className="container mx-auto px-4 md:px-8 max-w-7xl relative z-10">
+        <Reveal className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <span className="inline-block px-3.5 py-1 sm:px-4 sm:py-1.5 rounded-full bg-teal-soft text-teal-dark border border-teal/25 font-bold text-[11px] sm:text-xs uppercase tracking-widest mb-3 sm:mb-4">
+            {statsSection.badge}
+          </span>
+          <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-extrabold text-navy mb-2.5 sm:mb-4 tracking-tight">
+            {statsSection.headingPrefix} <span className="text-teal-dark">{statsSection.headingHighlight}</span>
+          </h2>
+          <p className="text-xs sm:text-lg text-muted">{statsSection.subtitle}</p>
+        </Reveal>
+
+        <div className="grid grid-cols-1 min-[340px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 md:gap-7 mb-12 sm:mb-24">
+          {statsSection.stats.map((stat, index) => {
+            const IconComp = getIcon(stat.icon, Users);
+            const ringClass = statRingStyles[stat.variant] || statRingStyles.primary;
+            return (
+              <Reveal key={stat.label} delay={index * 60}>
+                <div className="bg-white rounded-2xl sm:rounded-[2rem] p-3.5 sm:p-6 md:p-8 text-center shadow-[0_10px_30px_rgba(30,27,58,0.06)] border border-navy/5 hover:border-primary/40 hover:-translate-y-1.5 transition-all duration-300 h-full">
+                  <div className={`inline-flex items-center justify-center w-10 h-10 sm:w-16 sm:h-16 rounded-full border-2 mb-2.5 sm:mb-4 ${ringClass}`}>
+                    <IconComp size={18} className="sm:w-7 sm:h-7" />
+                  </div>
+                  <h3 className="text-xl sm:text-3xl md:text-4xl font-black text-navy mb-0.5 sm:mb-1">
+                    <CountUp end={stat.count} suffix={stat.suffix} />
+                  </h3>
+                  <p className="text-muted font-semibold text-[11px] sm:text-sm md:text-base">{stat.label}</p>
+                </div>
+              </Reveal>
+            );
+          })}
         </div>
 
         {/* Stories Section */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6 tracking-tight">Success <span className="text-primary">Stories</span></h2>
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-14">
+          <span className="inline-block px-3.5 py-1 sm:px-4 sm:py-1.5 rounded-full bg-primary/10 text-primary font-bold text-[11px] sm:text-xs uppercase tracking-widest mb-2.5 sm:mb-4">
+            {storiesSection.badge}
+          </span>
+          <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-extrabold text-navy tracking-tight">
+            {storiesSection.headingPrefix} <span className="text-primary">{storiesSection.headingHighlight}</span>
+          </h2>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-8 mt-10 max-w-6xl mx-auto">
-          {stories.map(story => (
-            <div key={story.id} className="group relative flex flex-col w-full max-w-[480px] min-h-[480px] bg-white rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.1)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.15)] border border-gray-50">
-              <div className="absolute top-4 left-1/2 -translate-x-1/2 w-[200px] h-[190px] rounded-md overflow-hidden border-4 border-white shadow-[0_4px_6px_rgba(0,0,0,0.2)] bg-gray-50 z-10">
-                <img src={story.image} alt={story.name} className="w-full h-full object-cover object-top transition-transform duration-700 ease-out hover:scale-110" />
+        {(() => {
+          const renderStoryCard = (story, idx, wrapperClass) => (
+            <Reveal key={story.id} delay={idx * 80} className={wrapperClass}>
+              <div className="group bg-white rounded-2xl sm:rounded-[2.2rem] p-3.5 sm:p-8 shadow-[0_14px_40px_rgba(30,27,58,0.07)] hover:shadow-[0_22px_50px_rgba(242,115,41,0.14)] transition-all duration-300 hover:-translate-y-1.5 border border-navy/5 flex flex-col items-center text-center h-full">
+                <div className="relative mb-3.5 sm:mb-6">
+                  <div className="w-16 h-16 sm:w-40 sm:h-40 rounded-full overflow-hidden border-[3px] sm:border-4 border-secondary/70 shadow-lg bg-cream">
+                    <img
+                      src={story.image}
+                      alt={story.name}
+                      width="160"
+                      height="160"
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
+                    />
+                  </div>
+                  <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 sm:px-3.5 sm:py-1 rounded-full bg-navy text-white text-[8.5px] sm:text-[11px] font-bold shadow-md">
+                    {story.tag}
+                  </span>
+                </div>
+
+                <h4 className="text-xs sm:text-xl font-extrabold text-navy mt-1 sm:mt-2 mb-1.5 sm:mb-3 leading-snug">
+                  {story.title}: <span className="text-primary block sm:inline">{story.name}</span>
+                </h4>
+                <p className="text-muted text-[11px] sm:text-[15px] leading-relaxed mb-3.5 sm:mb-6 flex-1 line-clamp-6 sm:line-clamp-none">
+                  {story.excerpt}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveStory(story)}
+                  className="inline-flex items-center gap-1 sm:gap-2 px-3 py-1.5 sm:px-6 sm:py-2.5 rounded-full bg-cream text-navy font-extrabold text-[10px] sm:text-sm border border-navy/15 hover:bg-primary hover:text-navy hover:border-primary transition-all duration-300 group/btn"
+                >
+                  <BookOpen size={12} className="sm:w-[15px] sm:h-[15px]" />
+                  <span>{storiesSection.readMoreLabel}</span>
+                  <ArrowRight size={12} className="sm:w-[15px] sm:h-[15px] transition-transform group-hover/btn:translate-x-1" />
+                </button>
               </div>
-              <div className="flex-1 flex flex-col pt-[230px] p-6 text-center">
-                <h4 className="text-[18px] font-bold text-[#136a8a] mb-4">{story.title}: {story.name}</h4>
-                <p className="text-[14px] text-gray-800 mb-2 flex-1 px-2">{story.excerpt}</p>
-                
-                <div className="flex justify-center pb-2">
-                  <button 
-                    onClick={() => setActiveStory(story)}
-                    className="group/btn inline-flex items-center gap-2 text-[#136a8a] font-bold uppercase tracking-wide text-[13px] transition-all duration-300 hover:text-[#267871]"
-                  >
-                    <BookOpen size={16} className="transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:text-[#267871]" /> 
-                    <span className="relative">
-                      Read Full Story
-                      <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-[#267871] transition-all duration-300 group-hover/btn:w-full"></span>
-                    </span>
-                    <svg className="w-4 h-4 transform transition-transform duration-300 group-hover/btn:translate-x-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                  </button>
+            </Reveal>
+          );
+
+          if (useStoryCarousel) {
+            return (
+              <div className="max-w-5xl mx-auto">
+                <SwipeTrack itemCount={stories.length} forceCarouselOnDesktop>
+                  {stories.map((story, idx) =>
+                    renderStoryCard(
+                      story,
+                      idx,
+                      'snap-start shrink-0 w-[84%] min-[340px]:w-[calc(50%-6px)] md:w-[calc(50%-12px)] h-auto'
+                    )
+                  )}
+                </SwipeTrack>
+              </div>
+            );
+          }
+
+          return (
+            <div className="grid grid-cols-1 min-[340px]:grid-cols-2 gap-3 sm:gap-8 max-w-5xl mx-auto">
+              {stories.map((story, idx) => renderStoryCard(story, idx, 'h-full'))}
+            </div>
+          );
+        })()}
+      </div>
+
+      {/* Story Modal rendered via Portal so fixed positioning always centers over viewport */}
+      {activeStory &&
+        createPortal(
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
+            <div className="absolute inset-0 bg-navy/70 backdrop-blur-sm" onClick={() => setActiveStory(null)} />
+            <div className="relative bg-cream rounded-2xl sm:rounded-[2rem] w-full max-w-2xl max-h-[82vh] overflow-y-auto shadow-2xl border border-white/60">
+              <button
+                type="button"
+                onClick={() => setActiveStory(null)}
+                className="sticky top-3 float-right m-3 sm:m-4 p-2 rounded-full bg-white text-navy hover:bg-primary hover:text-white transition-colors z-10 shadow-md"
+                aria-label="Close Story"
+              >
+                <X size={18} />
+              </button>
+              <div className="p-5 sm:p-10">
+                <span className="inline-block px-3 py-1 rounded-full bg-secondary/40 text-navy font-extrabold text-[10px] sm:text-xs uppercase tracking-wider mb-3">
+                  {activeStory.tag}
+                </span>
+                <h2 className="text-lg sm:text-3xl font-extrabold text-navy mb-4 sm:mb-6 pb-3 border-b border-navy/10 pr-8">
+                  {activeStory.title}: {activeStory.name}
+                </h2>
+                <div className="text-muted text-xs sm:text-lg leading-relaxed space-y-3 sm:space-y-4">
+                  {activeStory.paragraphs.map((paragraph, pIdx) => (
+                    <p key={pIdx}>{paragraph}</p>
+                  ))}
                 </div>
               </div>
             </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Story Modal */}
-      {activeStory && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setActiveStory(null)}></div>
-          <div className="relative bg-white rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl animate-in fade-in zoom-in duration-300">
-            <button 
-              onClick={() => setActiveStory(null)}
-              className="absolute top-6 right-6 p-2 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-900 transition-colors z-10"
-            >
-              <X size={24} />
-            </button>
-            <div className="p-8 md:p-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-8 pb-4 border-b border-gray-100">{activeStory.title}: {activeStory.name}</h2>
-              <div className="prose prose-lg text-gray-600 leading-relaxed">
-                {activeStory.fullText}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 };

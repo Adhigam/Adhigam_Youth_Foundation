@@ -1,72 +1,106 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Heart } from 'lucide-react';
+import siteContent from '../content/siteContent.json';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { brand, navbar } = siteContent;
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      const next = window.scrollY > 30;
+      setScrolled((prev) => (prev === next ? prev : next));
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Programs', href: '#programs' },
-    { name: 'Impact', href: '#impact' },
-    { name: 'Events', href: '#events' },
-    { name: 'Contact', href: '#contact' },
-  ];
-
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled ? 'glass shadow-md py-1' : 'bg-gradient-to-b from-black/80 to-transparent pt-6 pb-8'}`}>
-      <div className="container mx-auto px-4 md:px-8 flex justify-between items-center">
-        <a href="#home" className="flex items-center gap-3">
-          <img src="/Adhigam_Logo.jpg" alt="Adhigam Logo" className="w-30 h-20 rounded-full" />
-          <span className={`text-2xl font-bold tracking-tight ${scrolled ? 'text-primary' : 'text-primary md:text-white drop-shadow-md'}`}>Adhigam</span>
+    <nav
+      className={`fixed w-full z-50 transition-all duration-300 ${
+        scrolled
+          ? 'glass shadow-[0_8px_30px_rgba(30,27,58,0.06)] py-2'
+          : 'bg-cream/95 md:bg-cream/85 md:backdrop-blur-md py-2.5'
+      }`}
+    >
+      <div className="container mx-auto px-4 md:px-8 max-w-7xl flex justify-between items-center">
+        <a href="#home" className="flex items-center gap-2.5 sm:gap-3 group">
+          <img
+            src={brand.logo}
+            alt={brand.logoAlt}
+            width="114"
+            height="64"
+            decoding="async"
+            className="h-10 sm:h-14 md:h-16 w-auto rounded-full shadow-sm border border-navy/10 bg-white transition-transform duration-300 group-hover:scale-105"
+          />
+          <span className="text-xl sm:text-2xl font-extrabold tracking-tight text-navy">
+            {brand.name}
+          </span>
         </a>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-8">
-          <ul className="flex gap-6">
-            {navLinks.map((link) => (
+        <div className="hidden md:flex items-center gap-6">
+          <ul className="flex items-center gap-1 bg-white/90 px-3 py-1.5 rounded-full border border-navy/10 shadow-sm">
+            {navbar.links.map((link) => (
               <li key={link.name}>
-                <a href={link.href} className={`relative group px-4 py-2 font-medium rounded-t-md transition-all duration-300 ${scrolled ? 'hover:bg-[#136a8a]/10 hover:text-[#136a8a] text-gray-700' : 'hover:bg-white/20 text-white drop-shadow-md'}`}>
+                <a
+                  href={link.href}
+                  className="px-4 py-1.5 rounded-full text-sm font-semibold text-navy/80 hover:text-teal-dark hover:bg-teal-soft transition-colors duration-200 inline-block"
+                >
                   {link.name}
-                  <span className={`absolute bottom-0 left-0 w-full h-[3px] scale-x-0 origin-right transition-transform duration-300 ease-out group-hover:scale-x-100 group-hover:origin-left ${scrolled ? 'bg-[#136a8a]' : 'bg-white'}`}></span>
                 </a>
               </li>
             ))}
           </ul>
-          <a href="#donate" className="btn-primary shadow-lg hover:shadow-2xl hover:scale-105 transform transition-all duration-300 ring-2 ring-transparent hover:ring-primary/50 ring-offset-2">
-            Donate
+          <a
+            href={navbar.donateButton.href}
+            className="bg-primary text-navy px-6 py-2.5 rounded-full font-extrabold text-sm shadow-md shadow-primary/20 hover:bg-[#e5641b] hover:-translate-y-0.5 transition-all duration-200 inline-flex items-center gap-2"
+          >
+            <Heart size={15} className="fill-navy/20" />
+            {navbar.donateButton.label}
           </a>
         </div>
 
         {/* Mobile Toggle */}
-        <button className="md:hidden text-primary focus:outline-none" onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? <X className={scrolled ? 'text-gray-800' : 'text-white'} size={28} /> : <Menu className={scrolled ? 'text-gray-800' : 'text-white'} size={28} />}
+        <button
+          type="button"
+          className="md:hidden w-9 h-9 rounded-full bg-white border border-navy/10 flex items-center justify-center text-navy focus:outline-none shadow-sm"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label="Toggle Menu"
+        >
+          {isOpen ? <X size={19} /> : <Menu size={19} />}
         </button>
       </div>
 
-      {/* Mobile Menu */}
-      <div className={`md:hidden absolute top-full left-0 w-full glass shadow-xl transition-all duration-300 overflow-hidden ${isOpen ? 'max-h-screen py-6' : 'max-h-0 py-0'}`}>
-        <ul className="flex flex-col items-center gap-6">
-          {navLinks.map((link) => (
-            <li key={link.name}>
-              <a href={link.href} className="text-gray-800 font-medium text-lg hover:text-secondary transition-colors" onClick={() => setIsOpen(false)}>
-                {link.name}
-              </a>
-            </li>
-          ))}
-          <li>
-            <a href="#donate" className="btn-primary mt-2" onClick={() => setIsOpen(false)}>Donate</a>
-          </li>
-        </ul>
+      {/* Mobile Menu - Compact Floating Single-Column List */}
+      <div
+        className={`md:hidden absolute top-full left-0 right-0 px-4 transition-all duration-300 overflow-hidden ${
+          isOpen ? 'max-h-[420px] pt-2 pb-3 opacity-100' : 'max-h-0 pt-0 pb-0 opacity-0 pointer-events-none'
+        }`}
+      >
+        <div className="bg-cream rounded-2xl border border-navy/10 shadow-xl p-3">
+          <ul className="flex flex-col gap-0.5 mb-2.5">
+            {navbar.links.map((link) => (
+              <li key={link.name}>
+                <a
+                  href={link.href}
+                  className="block py-1.5 px-3 rounded-xl text-center text-navy font-bold text-xs hover:bg-teal-soft hover:text-teal-dark transition-colors"
+                  onClick={() => setIsOpen(false)}
+                >
+                  {link.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={navbar.donateButton.href}
+            className="w-full bg-primary text-navy py-2 rounded-full font-extrabold text-xs text-center block shadow-md shadow-primary/20 hover:bg-[#e5641b] transition-colors"
+            onClick={() => setIsOpen(false)}
+          >
+            {navbar.donateButton.mobileLabel}
+          </a>
+        </div>
       </div>
     </nav>
   );
